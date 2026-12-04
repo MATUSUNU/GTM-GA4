@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect
+from django.contrib import messages
 from django.conf import settings
 from django.core.mail import send_mail
 from django.urls import reverse_lazy
@@ -14,6 +15,21 @@ def index(request):
 
 class SuccessView(TemplateView):
     template_name = "success.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        # Check if the message exists and remove it immediately
+        storage = messages.get_messages(self.request)
+        has_lead = False
+        for message in storage:
+            if message.message == 'lead_generated':
+                has_lead = True
+                # Mark it as read/used by consuming it
+                message.used = True
+
+        context['just_submitted'] = has_lead
+        context['form_location'] = self.request.session.pop('form_location', 'unknown')
+        return context
 
 
 class ContactView(FormView):
@@ -38,5 +54,8 @@ class ContactView(FormView):
             recipient_list=[settings.NOTIFY_EMAIL],
         )
 
-        # 3. Redirect to the success URL (PRG pattern)
+        location = self.request.POST.get('form_location', 'unknown')
+        self.request.session['form_location'] = location
+
+        messages.success(self.request, 'lead_generated')
         return super().form_valid(form)

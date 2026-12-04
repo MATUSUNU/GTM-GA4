@@ -604,7 +604,7 @@ Enter your e-mail below and get notified about the latest blog posts.
 
     <div class="w3-container w3-padding">
 
-        <form method="post" action="{% url 'contact' %}" id="contact_form_sidebar">
+        <form method="post" action="{% url 'contact' %}" id="contact_form" onsubmit="this.querySelector('button[type=submit]').disabled = true;">
             {% csrf_token %}
 
             <input type="hidden" name="form_location" value="sidebar">

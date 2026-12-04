@@ -5,7 +5,7 @@
 {% block content %}
 <div class="w3-container w3-padding">
   <h1>Contact Us</h1>
-  <form method="post" action="{% url 'contact' %}" id="contact_form_contact_page">
+  <form method="post" action="{% url 'contact' %}" id="contact_form" onsubmit="this.querySelector('button[type=submit]').disabled = true;">
     {% csrf_token %}
     <!-- Hidden field to tell the backend where this form came from -->
     <input type="hidden" name="form_location" value="contact-page">

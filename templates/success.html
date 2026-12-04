@@ -9,7 +9,7 @@
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({
     'event': 'generate_lead',
-    'form_location': '{{ form_location }}'
+    'form_location': '{{ form_location|escapejs }}'
   });
 </script>
 {% endif %}
